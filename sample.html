@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vinodh — Sample Big HTML Page</title>
+  <meta name="description" content="Large sample HTML template with responsive layout, gallery, pricing, contact form and basic JS." />
+
+  <!-- Basic styling (clean modern look) -->
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1120; --muted:#9aa5b1; --accent:#00c2a8;
+      --glass: rgba(255,255,255,0.03); --radius:12px;
+      --max-width:1200px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Segoe UI Mono", monospace;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg,#071025 0%, #061423 60%);
+      color:#e6f0f2;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{width:100%;max-width:var(--max-width);}
+
+    /* NAV */
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;margin-bottom:28px;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#6df2c9);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#022;box-shadow:0 6px 18px rgba(0,0,0,0.6);
+    }
+    .nav-links{display:flex;gap:14px;align-items:center}
+    .nav-links a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+    .nav-links a:hover{background:var(--glass);color:#fff}
+
+    /* HERO */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:center;
+      margin-bottom:28px;
+    }
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius); padding:28px; box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    }
+    h1{font-size:28px;margin:0 0 8px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:#022;padding:10px 16px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:rgba(255,255,255,0.02);padding:10px;border-radius:10px;text-align:center;min-width:110px}
+
+    /* RIGHT PANEL (card preview) */
+    .card-preview{background:linear-gradient(180deg,#07121c, #051421);border-radius:14px;padding:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+    .preview-title{font-weight:700;margin:0 0 10px}
+    .preview-line{height:10px;background:rgba(255,255,255,0.03);border-radius:8px;margin-bottom:10px}
+    .preview-actions{display:flex;gap:10px;align-items:center;margin-top:10px}
+
+    /* FEATURES */
+    .grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;
+    }
+    .feature{background:var(--card);padding:18px;border-radius:12px}
+    .feature h3{margin:0 0 8px;font-size:16px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+
+    /* PRICING */
+    .pricing{display:flex;gap:14px;margin-bottom:28px}
+    .plan{flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px}
+    .plan .price{font-size:22px;font-weight:800;margin-top:10px}
+
+    /* GALLERY */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:28px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px;display:block}
+
+    /* CONTACT */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:18px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));padding:18px;border-radius:12px}
+    form label{display:block;margin:8px 0 6px;font-size:13px;color:var(--muted)}
+    input, textarea, select{
+      width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;
+    }
+    textarea{min-height:120px;resize:vertical}
+
+    /* FOOTER */
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px;padding:18px}
+
+    /* responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width:520px){
+      body{padding:16px}
+      .grid{grid-template-columns:1fr}
+      .hero{gap:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <!-- NAV -->
+    <nav class="nav" aria-label="Main navigation">
+      <div class="brand">
+        <div class="logo">V</div>
+        <div>
+          <div style="font-weight:700">Vinodh Template</div>
+          <div style="font-size:12px;color:var(--muted)">Azure DevOps • Dev • Demo</div>
+        </div>
+      </div>
+      <div class="nav-links" role="navigation" aria-label="Quick links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Build reliable pipelines & deploy with confidence</h1>
+        <p class="lead">This example page shows an end-to-end layout: hero, features, pricing, gallery, and contact form you can use in your portfolio or product demo.</p>
+
+        <div class="cta-row">
+          <button class="btn" id="startBtn">Get Started</button>
+          <button class="btn secondary" id="learnBtn">Learn More</button>
+        </div>
+
+        <div class="stats" aria-hidden>
+          <div class="stat"><div style="font-size:18px;font-weight:700">120+</div><div style="font-size:12px;color:var(--muted)">Projects</div></div>
+          <div class="stat"><div style="font-size:18px;font-weight:700">24/7</div><div style="font-size:12px;color:var(--muted)">Support</div></div>
+          <div class="stat"><div style="font-size:18px;font-weight:700">99.9%</div><div style="font-size:12px;color:var(--muted)">Uptime</div></div>
+        </div>
+      </div>
+
+      <aside class="card-preview" aria-label="Preview card">
+        <div class="preview-title">Pipeline Preview</div>
+        <div class="preview-line" style="width:80%"></div>
+        <div class="preview-line" style="width:60%"></div>
+        <div class="preview-line" style="width:95%"></div>
+        <div class="preview-actions">
+          <button class="btn" id="openModal">View YAML</button>
+          <button class="btn secondary" id="downloadBtn">Download</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="grid" aria-label="Features">
+      <article class="feature"><h3>CI / CD Pipelines</h3><p>Configure multi-stage YAML pipelines, automated tests, and rollbacks. Integrate with Git and environments.</p></article>
+      <article class="feature"><h3>Containers & Kubernetes</h3><p>Build Docker images, push to registries and deploy to AKS with Helm charts for reproducible deployments.</p></article>
+      <article class="feature"><h3>Infrastructure as Code</h3><p>Use Terraform or ARM/Bicep to provision infrastructure declaratively for repeatable environments.</p></article>
+      <article class="feature"><h3>Monitoring</h3><p>Observe metrics, logs and traces with Azure Monitor and Application Insights for fast incident triage.</p></article>
+      <article class="feature"><h3>Security</h3><p>Shift-left security: add SAST, secrets scanning and policy gates in our pipeline for safe deployments.</p></article>
+      <article class="feature"><h3>Data & ETL</h3><p>Integrate data validation and schema checks into pipelines: Databricks, Delta Lake, ADLS compatible.</p></article>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="pricing" aria-label="Pricing">
+      <div class="plan">
+        <h3>Starter</h3>
+        <div class="price">₹6,999 / mo</div>
+        <p style="color:var(--muted)">CI/CD, 1 environment, community support</p>
+        <div style="margin-top:12px"><button class="btn">Choose</button></div>
+      </div>
+      <div class="plan" style="border:1px solid rgba(255,255,255,0.03)">
+        <h3>Professional</h3>
+        <div class="price">₹15,999 / mo</div>
+        <p style="color:var(--muted)">Multi-stage pipelines, 3 env, role-based access</p>
+        <div style="margin-top:12px"><button class="btn">Choose</button></div>
+      </div>
+      <div class="plan">
+        <h3>Enterprise</h3>
+        <div class="price">Contact Us</div>
+        <p style="color:var(--muted)">Custom SLAs, on-site support, security & compliance</p>
+        <div style="margin-top:12px"><button class="btn">Contact Sales</button></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery" aria-label="Gallery">
+      <!-- sample images via data URLs or placeholders -->
+      <img src="https://picsum.photos/seed/v1/600/400" alt="Screenshot 1">
+      <img src="https://picsum.photos/seed/v2/600/400" alt="Screenshot 2">
+      <img src="https://picsum.photos/seed/v3/600/400" alt="Screenshot 3">
+      <img src="https://picsum.photos/seed/v4/600/400" alt="Screenshot 4">
+      <img src="https://picsum.photos/seed/v5/600/400" alt="Screenshot 5">
+      <img src="https://picsum.photos/seed/v6/600/400" alt="Screenshot 6">
+      <img src="https://picsum.photos/seed/v7/600/400" alt="Screenshot 7">
+      <img src="https://picsum.photos/seed/v8/600/400" alt="Screenshot 8">
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact" aria-label="Contact">
+      <div>
+        <h2 style="margin:0 0 6px">Get in touch</h2>
+        <p class="lead" style="margin:0 0 12px">Fill this quick form and we'll get back to you.</p>
+
+        <form id="contactForm" onsubmit="return false;">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" required>
+
+          <label for="role">I am</label>
+         
